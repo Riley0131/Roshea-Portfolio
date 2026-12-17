@@ -1,0 +1,258 @@
+/* ============================================================================
+   THEME — the single place to change colors for the whole site.
+
+   HOW IT WORKS
+   -------------------------------------------------------------------------
+   Every color on every page comes from a CSS variable defined in this file.
+   There are two palette blocks below:
+
+       1. DARK   -> :root, :root[data-theme="dark"]
+       2. LIGHT  -> :root[data-theme="light"]
+
+   Change a value in a block and it updates everywhere automatically:
+   index.html, homeServer/homeServer.html, the navbar, and the network
+   topology diagram.
+
+   `shared/theme.js` decides which block is active. On a visitor's first
+   load it follows their operating system setting; after they click the
+   floating toggle (bottom-right) their choice is remembered in
+   localStorage. With JavaScript disabled the site stays on DARK, which is
+   fully functional.
+
+   WHAT TO EDIT
+   -------------------------------------------------------------------------
+   - "Brand colors" + "Base colors" are the big levers. Start there.
+   - `--tint-rgb` is the color layered at low opacity to make cards, pills,
+     borders and hover states. In dark mode it's white; in light mode it's
+     a deep green-black. Changing it re-tones every surface at once.
+   - The `--a-*` values are the opacity steps used with `--tint-rgb`.
+   - Anything under "DERIVED" at the bottom is built from the values above.
+     You normally don't need to touch it.
+   - When you set a hex color that also needs a glow or translucent version,
+     update its `-rgb` twin on the next line (space-separated channels).
+   ============================================================================ */
+
+
+/* ============================================================================
+   1. DARK PALETTE  (default)
+   ============================================================================ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---- Brand colors ---------------------------------------------------- */
+  --primary: #5eead4;          /* teal   — primary accent, gradients, focus */
+  --primary-2: #60a5fa;        /* blue   — second half of accent gradients  */
+  --accent: #f59e0b;           /* amber  — tertiary background glow         */
+  --primary-rgb: 94 234 212;   /* ^ same colors as space-separated channels */
+  --primary-2-rgb: 96 165 250;
+  --accent-rgb: 245 158 11;
+
+  /* ---- Base colors ----------------------------------------------------- */
+  --bg: #0b1220;                        /* page background                  */
+  --tint-rgb: 255 255 255;              /* overlay tint for surfaces/borders */
+  --text: rgb(255 255 255 / 0.92);      /* body text                        */
+  --muted: rgb(255 255 255 / 0.70);     /* secondary text                   */
+  --faint: rgb(255 255 255 / 0.55);     /* labels, captions, footer         */
+
+  /* ---- Surface + border opacity steps (used with --tint-rgb) ----------- */
+  --a-1: 0.04;                 /* quietest fill: pills, chips, tags         */
+  --a-2: 0.06;                 /* standard fill: buttons, icons, nav hover  */
+  --a-3: 0.075;                /* raised fill: card hover                   */
+  --a-4: 0.085;                /* loudest fill                              */
+  --a-border: 0.12;            /* standard hairline                         */
+  --a-border-strong: 0.18;     /* emphasized hairline                       */
+  --a-border-soft: 0.08;       /* internal dividers                         */
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-rgb: 0 0 0;
+  --a-shadow: 0.45;
+  --a-shadow-soft: 0.30;
+
+  /* ---- Chrome: nav bar, menus, inset wells ----------------------------- */
+  --nav-bg-1: rgb(11 18 32 / 0.86);     /* nav gradient, top               */
+  --nav-bg-2: rgb(11 18 32 / 0.55);     /* nav gradient, bottom            */
+  --menu-bg: rgb(15 23 42 / 0.94);      /* dropdown + mobile panel         */
+  --well-bg: rgb(11 18 32 / 0.75);      /* inset wells (diagram frame)     */
+  --sheen: rgb(255 255 255 / 0.15);     /* glossy highlight on the badge   */
+
+  /* ---- "Connect" call-to-action button in the nav ---------------------- */
+  --cta-text: #eff6ff;
+  --cta-bg: linear-gradient(135deg, #0234a0, #0d1b44);
+  --cta-border: rgb(147 197 253 / 0.40);
+  --cta-shadow: 0 10px 24px rgb(37 99 235 / 0.24);
+  --cta-text-hover: #ffffff;
+  --cta-bg-hover: linear-gradient(135deg, #3b82f6, #2563eb);
+  --cta-border-hover: rgb(191 219 254 / 0.55);
+
+  /* ---- Ambient background glows ---------------------------------------- */
+  --glow-1: rgb(var(--primary-rgb) / 0.18);
+  --glow-2: rgb(var(--primary-2-rgb) / 0.16);
+  --glow-3: rgb(var(--accent-rgb) / 0.10);
+  --glow-card-1: rgb(var(--primary-rgb) / 0.26);
+  --glow-card-2: rgb(var(--primary-2-rgb) / 0.22);
+
+  /* ---- Decorative grid overlay ----------------------------------------- */
+  --a-grid: 0.05;
+  --grid-opacity: 0.25;
+
+  /* ---- Network topology diagram (homeServer page) ---------------------- */
+  --topo-bg: #0d2137;          /* diagram backdrop                         */
+  --topo-panel: #0a1e33;       /* title block + legend fill                */
+  --topo-node: #0f2d4a;        /* device node fill                         */
+  --topo-node-alt: #0f3020;    /* monitoring node fill                     */
+  --topo-grid: #1a3a5c;        /* blueprint grid lines                     */
+  --topo-dot: #1a5ca0;         /* blueprint dot pattern                    */
+  --topo-border: #1e5fa8;      /* frames + node outlines                   */
+  --topo-border-alt: #1a6a40;  /* monitoring node outline                  */
+  --topo-ink: #5ba3f5;         /* primary lines, headings                  */
+  --topo-ink-dim: #4a7fa8;     /* secondary lines                          */
+  --topo-ink-dim2: #3d7fc4;    /* dashed ethernet links                    */
+  --topo-ink-2: #3d9fd4;       /* highlighted link                         */
+  --topo-text: #7dbcff;        /* diagram body text                        */
+  --topo-accent: #22d37a;      /* "up"/healthy green                       */
+  --topo-accent-dim: #3a8a5a;  /* muted green                              */
+  --topo-accent-well: #2a4a3a; /* green-tinted fill                        */
+  --topo-warn: #f5a623;        /* warning / attention                      */
+}
+
+
+/* ============================================================================
+   2. LIGHT PALETTE  —  cream paper, black + dark green ink
+   ============================================================================ */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* ---- Brand colors ---------------------------------------------------- */
+  --primary: #15603f;          /* dark green — primary accent              */
+  --primary-2: #0c3f29;        /* deeper green — second half of gradients  */
+  --accent: #8a5a12;           /* dark amber — tertiary glow               */
+  --primary-rgb: 21 96 63;
+  --primary-2-rgb: 12 63 41;
+  --accent-rgb: 138 90 18;
+
+  /* ---- Base colors ----------------------------------------------------- */
+  --bg: #f7f1e4;                        /* cream page background            */
+  --tint-rgb: 17 38 28;                 /* deep green-black overlay tint    */
+  --text: #10211a;                      /* near-black body text             */
+  --muted: #3a4f44;
+  --faint: #5e7168;
+
+  /* ---- Surface + border opacity steps (used with --tint-rgb) ----------- */
+  --a-1: 0.045;
+  --a-2: 0.07;
+  --a-3: 0.10;
+  --a-4: 0.13;
+  --a-border: 0.14;
+  --a-border-strong: 0.22;
+  --a-border-soft: 0.09;
+
+  /* ---- Shadows --------------------------------------------------------- */
+  --shadow-rgb: 32 48 38;
+  --a-shadow: 0.14;
+  --a-shadow-soft: 0.10;
+
+  /* ---- Chrome: nav bar, menus, inset wells ----------------------------- */
+  --nav-bg-1: rgb(247 241 228 / 0.92);
+  --nav-bg-2: rgb(247 241 228 / 0.70);
+  --menu-bg: rgb(250 246 236 / 0.97);
+  --well-bg: rgb(17 38 28 / 0.05);
+  --sheen: rgb(255 255 255 / 0.55);
+
+  /* ---- "Connect" call-to-action button in the nav ---------------------- */
+  --cta-text: #f7f1e4;
+  --cta-bg: linear-gradient(135deg, #15603f, #0c3f29);
+  --cta-border: rgb(12 63 41 / 0.50);
+  --cta-shadow: 0 10px 24px rgb(21 96 63 / 0.22);
+  --cta-text-hover: #ffffff;
+  --cta-bg-hover: linear-gradient(135deg, #1d7a51, #13573a);
+  --cta-border-hover: rgb(12 63 41 / 0.65);
+
+  /* ---- Ambient background glows ---------------------------------------- */
+  --glow-1: rgb(var(--primary-rgb) / 0.10);
+  --glow-2: rgb(var(--primary-2-rgb) / 0.07);
+  --glow-3: rgb(var(--accent-rgb) / 0.07);
+  --glow-card-1: rgb(var(--primary-rgb) / 0.14);
+  --glow-card-2: rgb(var(--primary-2-rgb) / 0.10);
+
+  /* ---- Decorative grid overlay ----------------------------------------- */
+  --a-grid: 0.07;
+  --grid-opacity: 0.50;
+
+  /* ---- Network topology diagram (homeServer page) ---------------------- */
+  --topo-bg: #f1ece0;
+  --topo-panel: #e8e2d3;
+  --topo-node: #e6ebe4;
+  --topo-node-alt: #e0ebe1;
+  --topo-grid: #cfc7b4;
+  --topo-dot: #b9b09a;
+  --topo-border: #2f6a4c;
+  --topo-border-alt: #1f5a3c;
+  --topo-ink: #15603f;
+  --topo-ink-dim: #44705a;
+  --topo-ink-dim2: #5f8070;
+  --topo-ink-2: #1d7a51;
+  --topo-text: #10211a;
+  --topo-accent: #0d6e3e;
+  --topo-accent-dim: #3a8a5a;
+  --topo-accent-well: #dcebdf;
+  --topo-warn: #8f5708;
+}
+
+
+/* ============================================================================
+   DERIVED  —  built from the palettes above. Usually no need to edit.
+   ============================================================================ */
+:root {
+  /* Surfaces */
+  --surface-1: rgb(var(--tint-rgb) / var(--a-1));
+  --surface-2: rgb(var(--tint-rgb) / var(--a-2));
+  --surface-3: rgb(var(--tint-rgb) / var(--a-3));
+  --surface-4: rgb(var(--tint-rgb) / var(--a-4));
+  --surface-hover: rgb(var(--tint-rgb) / var(--a-3));
+
+  /* Borders */
+  --border: rgb(var(--tint-rgb) / var(--a-border));
+  --border-strong: rgb(var(--tint-rgb) / var(--a-border-strong));
+  --border-soft: rgb(var(--tint-rgb) / var(--a-border-soft));
+  --border-accent: rgb(var(--primary-rgb) / 0.35);
+
+  /* Shadows */
+  --shadow: 0 18px 50px rgb(var(--shadow-rgb) / var(--a-shadow));
+  --shadow-card: 0 18px 46px rgb(var(--shadow-rgb) / var(--a-shadow-soft));
+  --shadow-soft: 0 10px 24px rgb(var(--shadow-rgb) / var(--a-shadow-soft));
+  --shadow-btn: 0 14px 28px rgb(var(--shadow-rgb) / var(--a-shadow-soft));
+
+  /* Panels */
+  --panel-bg: linear-gradient(180deg, rgb(var(--tint-rgb) / var(--a-2)), rgb(var(--tint-rgb) / calc(var(--a-2) / 2)));
+  --panel-bg-hover: linear-gradient(180deg, rgb(var(--tint-rgb) / var(--a-3)), rgb(var(--tint-rgb) / calc(var(--a-3) / 2)));
+  --panel-bg-strong: linear-gradient(180deg, rgb(var(--tint-rgb) / var(--a-3)), rgb(var(--tint-rgb) / var(--a-1)));
+
+  /* Primary button */
+  --btn-primary-bg: linear-gradient(135deg, rgb(var(--primary-rgb) / 0.22), rgb(var(--primary-2-rgb) / 0.18));
+  --btn-primary-border: rgb(var(--primary-rgb) / 0.35);
+  --btn-primary-border-hover: rgb(var(--primary-rgb) / 0.55);
+
+  /* Callouts */
+  --callout-bg: linear-gradient(135deg, rgb(var(--primary-rgb) / 0.10), rgb(var(--primary-2-rgb) / 0.08));
+  --callout-border: rgb(var(--primary-rgb) / 0.22);
+
+  /* Accent glows */
+  --primary-glow: rgb(var(--primary-rgb) / 0.10);
+  --primary-glow-strong: rgb(var(--primary-rgb) / 0.40);
+
+  /* Misc */
+  --focus-ring: rgb(var(--primary-rgb) / 0.65);
+  --grid-line: rgb(var(--tint-rgb) / var(--a-grid));
+  --badge-bg: radial-gradient(120% 120% at 20% 0%,
+      rgb(var(--primary-rgb) / 0.75),
+      rgb(var(--primary-2-rgb) / 0.35) 55%,
+      rgb(var(--accent-rgb) / 0.22) 100%);
+
+  /* ---- Shape & scale (not colors, but shared site-wide) ---------------- */
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --maxw: 1120px;
+  --nav-h: 74px;
+}
